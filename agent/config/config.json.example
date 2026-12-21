@@ -1,0 +1,12 @@
+{
+  "system_id": "demo",
+  "agent_id": "local-agent",
+  "source_root": "/srv/sentinel-source",
+  "directories": ["public_html", "private"],
+  "excludes": ["public_html/cache"],
+  "backup_root": "/srv/sentinel-backups",
+  "database": "demo",
+  "db_options": "/srv/sentinel-config/backup.cnf",
+  "restore_database": "demo",
+  "restore_options": "/srv/sentinel-config/restore.cnf"
+}

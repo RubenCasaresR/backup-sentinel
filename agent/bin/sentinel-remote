@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 077
+for tool in python3 age openssl curl dirname; do
+    command -v "$tool" >/dev/null || { printf '%s\n' '{"state":"failed","code":10,"error":"missing_remote_dependency"}' >&2; exit 10; }
+done
+BASE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+exec python3 "$BASE/sentinel_remote/cli.py" "$@"

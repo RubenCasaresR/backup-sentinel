@@ -1,0 +1,10 @@
+cffi==2.1.1
+cryptography==50.0.2
+pip==26.3
+pyasynchat==1.0.5
+pyasyncore==1.0.5
+pycparser==3.12
+pyftpdlib==2.2.0
+pynacl==1.6.2
+pyopenssl==26.5.1
+typing-extensions==4.16.0

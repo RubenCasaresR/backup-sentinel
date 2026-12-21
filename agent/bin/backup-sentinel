@@ -1,0 +1,194 @@
+#!/usr/bin/env bash
+# Backup Sentinel Phase 1: Bash orchestration; never source configuration.
+set -Eeuo pipefail
+umask 077
+export LC_ALL=C
+VERSION=0.2.1
+BASE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+HELPER="$BASE/lib/sentinel.py"
+CONFIG=/config/config.json
+POLICY=/config/policy.json
+BACKUP=''
+TARGET=''
+STAGE=''
+FAILROOT=''
+CHILD=''
+LOCKED=0
+RESTORE_CREATED=0
+EXIT_CODE=20
+
+usage() {
+    printf '%s\n' 'backup-sentinel doctor|backup [--config FILE] [--policy FILE]' \
+      'backup-sentinel verify --backup DIRECTORY' \
+      'backup-sentinel restore --backup DIRECTORY --target NEW_DIRECTORY --config FILE --policy FILE' \
+      'backup-sentinel --version | --help'
+}
+die() { printf '{"component":"sentinel","status":"error","code":%s,"message":"%s"}\n' "$1" "$2" >&2; exit "$1"; }
+log() {
+    jq -nc --arg time "$(date -u +%FT%TZ)" --arg run "$ID" --arg event "$1" '{time:$time,run_id:$run,event:$event}' >> "$STAGE/execution.log"
+}
+cleanup() {
+    local status=$?
+    trap - EXIT ERR INT TERM HUP
+    if [[ -n "$CHILD" ]]; then
+        kill -TERM -- "-$CHILD" 2>/dev/null || true
+        wait "$CHILD" 2>/dev/null || true
+    fi
+    if [[ -n "$STAGE" && -d "$STAGE" ]]; then
+        if [[ $status -ne 0 ]]; then
+            log failed || true
+            printf '{"status":"failed","exit_code":%s}\n' "$status" > "$STAGE/failure.json"
+            if [[ -n "$FAILROOT" ]]; then mv -T -- "$STAGE" "$FAILROOT/$ID" || true; fi
+        fi
+    fi
+    if [[ $RESTORE_CREATED == 1 && $status -ne 0 ]]; then
+        printf '{"status":"failed","exit_code":%s,"partial_recovery":true}\n' "$status" > "$TARGET/recovery-report.json"
+    fi
+    if [[ $LOCKED == 1 ]]; then flock -u 9 || true; fi
+    exit "$status"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
+trap 'exit "$EXIT_CODE"' ERR
+
+# A process group lets interruption terminate and reap an entire producer pipeline.
+run() {
+    setsid "$@" >/dev/null 2>/dev/null &
+    CHILD=$!
+    local rc=0
+    wait "$CHILD" || rc=$?
+    CHILD=''
+    return "$rc"
+}
+dependencies() {
+    local tool
+    if [[ "$COMMAND" == verify ]]; then
+        command -v python3 >/dev/null || die 10 'required dependency missing'
+        return 0
+    fi
+    for tool in python3 jq tar gzip mariadb mariadb-dump sha256sum flock setsid date realpath stat mv cmp rm mkdir tr cat; do
+        command -v "$tool" >/dev/null || die 10 'required dependency missing'
+    done
+}
+versions() {
+    local tool line
+    printf '{'
+    local separator=''
+    for tool in bash python3 jq tar gzip mariadb mariadb-dump sha256sum flock curl; do
+        line=$("$tool" --version 2>/dev/null) || line=unavailable
+        line=${line%%$'\n'*}
+        printf '%s' "$separator"
+        jq -nc --arg key "$tool" --arg value "$line" '{($key):$value}' | tr -d '\n{}'
+        separator=,
+    done
+    printf '}\n'
+}
+read_config() {
+    EXIT_CODE=11
+    local args=()
+    if [[ "$COMMAND" == restore ]]; then args+=(--recovery); fi
+    NORMAL=$(python3 "$HELPER" config --config "$CONFIG" --policy "$POLICY" "${args[@]}") || die 11 'configuration or policy rejected'
+    SYSTEM=$(jq -r .system_id <<< "$NORMAL")
+    SOURCE=$(jq -r .source_root <<< "$NORMAL")
+    DEST=$(jq -r .backup_root <<< "$NORMAL")
+    DB=$(jq -r .database <<< "$NORMAL")
+    OPT=$(jq -r .db_options <<< "$NORMAL")
+    RDB=$(jq -r .restore_database <<< "$NORMAL")
+    ROPT=$(jq -r .restore_options <<< "$NORMAL")
+}
+database_preflight() {
+    EXIT_CODE=21
+    local engines
+    engines=$(mariadb --defaults-file="$OPT" --connect-timeout=5 -N -B "$DB" -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND TABLE_TYPE='BASE TABLE' AND ENGINE <> 'InnoDB'" 2>/dev/null) || die 21 'database unavailable or credentials rejected'
+    [[ "$engines" == 0 ]] || die 21 'nontransactional tables rejected'
+}
+
+[[ $# -gt 0 ]] || { usage; exit 2; }
+COMMAND=$1; shift
+case "$COMMAND" in
+    --version) printf '%s\n' "$VERSION"; exit 0;;
+    --help) usage; exit 0;;
+    doctor|backup|verify|restore) ;;
+    *) usage; exit 2;;
+esac
+while [[ $# -gt 0 ]]; do
+    [[ $# -ge 2 && -n "$2" ]] || die 2 'missing option value'
+    case "$1" in
+        --config) CONFIG=$2;;
+        --policy) POLICY=$2;;
+        --backup) BACKUP=$2;;
+        --target) TARGET=$2;;
+        *) die 2 'unknown option';;
+    esac
+    shift 2
+done
+dependencies
+if [[ "$COMMAND" == verify ]]; then
+    [[ -n "$BACKUP" ]] || die 2 'backup required'
+    python3 "$HELPER" verify --path "$BACKUP" || die 30 'verification failed'
+    exit 0
+fi
+read_config
+if [[ "$COMMAND" == doctor ]]; then
+    database_preflight
+    versions
+    exit 0
+fi
+ID=$(python3 -c 'import uuid; print(uuid.uuid4())')
+# Persistent lock inode; never unlink it, which would allow a second independent lock.
+mkdir -p -- "$DEST/$SYSTEM" "$DEST/$SYSTEM/.incomplete" "$DEST/$SYSTEM/failed"
+[[ ! -L "$DEST/$SYSTEM" && ! -L "$DEST/$SYSTEM/.lock" ]] || die 11 'unsafe system destination'
+exec 9>"$DEST/$SYSTEM/.lock"
+flock -n 9 || die 12 'system already running'
+LOCKED=1
+if [[ "$COMMAND" == backup ]]; then
+    database_preflight
+    EXIT_CODE=20
+    STAGE="$DEST/$SYSTEM/.incomplete/$ID"
+    FAILROOT="$DEST/$SYSTEM/failed"
+    mkdir -m 700 -- "$STAGE"
+    START=$(date -u +%FT%TZ)
+    log started
+    versions > "$STAGE/tools.json"
+    python3 "$HELPER" inventory --options "$OPT" --database "$DB" > "$STAGE/inventory.json"
+    mapfile -t DIRS < <(jq -r '.directories[]' <<< "$NORMAL")
+    mapfile -t EXCLUDES < <(jq -r '.excludes[]' <<< "$NORMAL")
+    TAR_ARGS=(--create --gzip --file "$STAGE/files.tar.gz" --directory "$SOURCE" --hard-dereference)
+    for exclude in "${EXCLUDES[@]}"; do TAR_ARGS+=(--exclude="$exclude"); done
+    run tar "${TAR_ARGS[@]}" -- "${DIRS[@]}" || die 20 'file archive failed'
+    log files_complete
+    EXIT_CODE=21
+    # No passwords in argv. stderr intentionally suppressed; only stable error codes logged.
+    run bash -o pipefail -c 'mariadb-dump --defaults-file="$1" --single-transaction --quick --skip-lock-tables --routines --events --triggers --hex-blob "$2" | python3 "$4" normalize-sql | gzip -c > "$3"' _ "$OPT" "$DB" "$STAGE/database.sql.gz" "$HELPER" || die 21 'database export failed'
+    log database_complete
+    python3 "$HELPER" inventory --options "$OPT" --database "$DB" > "$STAGE/inventory-after.json"
+    cmp -s -- "$STAGE/inventory.json" "$STAGE/inventory-after.json" || die 21 'database changed during backup; stable inventory required'
+    rm -- "$STAGE/inventory-after.json"
+    gzip -t -- "$STAGE/files.tar.gz" "$STAGE/database.sql.gz"
+    log completed
+    EXIT_CODE=30
+    python3 "$HELPER" manifest --config "$CONFIG" --path "$STAGE" --started "$START" --id "$ID" --tools "$STAGE/tools.json"
+    rm -- "$STAGE/tools.json"
+    rm -- "$STAGE/inventory.json"
+    python3 "$HELPER" verify --path "$STAGE" --staging >/dev/null || die 30 'generated backup failed verification'
+    [[ ! -e "$DEST/$SYSTEM/$ID" ]] || die 20 'publication collision'
+    python3 "$HELPER" publish --path "$STAGE" --target "$DEST/$SYSTEM/$ID" || die 20 'durable publication failed'
+    STAGE=''
+    printf '%s\n' "$DEST/$SYSTEM/$ID"
+else
+    [[ -n "$BACKUP" && -n "$TARGET" ]] || die 2 'explicit backup and restore target required'
+    EXIT_CODE=40
+    python3 "$HELPER" verify --path "$BACKUP" >/dev/null || die 30 'verification failed'
+    # Require a clean independent database with the event scheduler disabled.
+    STATE=$(mariadb --defaults-file="$ROPT" --connect-timeout=5 -N -B "$RDB" -e "SELECT @@event_scheduler; SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE(); SELECT COUNT(*) FROM information_schema.routines WHERE routine_schema=DATABASE(); SELECT COUNT(*) FROM information_schema.events WHERE event_schema=DATABASE();" 2>/dev/null) || die 40 'restore database unavailable'
+    [[ "$STATE" == $'OFF\n0\n0\n0' || "$STATE" == $'DISABLED\n0\n0\n0' ]] || die 40 'restore database must be empty and scheduler OFF'
+    REPORT=$(python3 "$HELPER" extract --path "$BACKUP" --target "$TARGET" --config "$CONFIG" --policy "$POLICY") || die 40 'unsafe restore target or archive'
+    RESTORE_CREATED=1
+    run bash -o pipefail -c 'gzip -dc -- "$1/database.sql.gz" | mariadb --defaults-file="$2" --binary-mode=1 --local-infile=0 --connect-timeout=5 "$3"' _ "$BACKUP" "$ROPT" "$RDB" || die 40 'database import failed; isolated partial recovery retained'
+    TABLES=$(mariadb --defaults-file="$ROPT" -N -B "$RDB" -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()" 2>/dev/null) || die 40 'restore validation failed'
+    [[ "$TABLES" -gt 0 ]] || die 40 'restore database empty'
+    DBREPORT=$(python3 "$HELPER" check-database --path "$BACKUP" --options "$ROPT" --database "$RDB") || die 40 'database records, objects or foreign keys differ'
+    jq -n --argjson files "$REPORT" --arg database "$RDB" --argjson inventory "$DBREPORT" --argjson tables "$TABLES" '{status:"restored",files:$files,database:$database,tables_and_views:$tables,database_inventory:$inventory,verification:"archive bytes and permissions; record hashes; metadata; foreign keys"}' > "$TARGET/recovery-report.json"
+    cat -- "$TARGET/recovery-report.json"
+fi

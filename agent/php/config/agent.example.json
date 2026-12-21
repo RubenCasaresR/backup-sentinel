@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "config_profile": "backup-sentinel-neubox-config/1",
+  "agent_version": "0.1.0",
+  "runtime_profile": "production",
+  "site_id": "example_site",
+  "source_id": "example_source",
+  "agent_id": "example_agent",
+  "private_root": "/home/example/private/backup-sentinel",
+  "web_roots": ["/home/example/public_html"],
+  "transfer_root": "/home/example/transfer/backup-sentinel",
+  "source_root": "/home/example/public_html",
+  "allowed_directories": ["."],
+  "exclusions": [".git", "cache"],
+  "limits": {
+    "max_files": 100000,
+    "max_file_bytes": 268435456,
+    "max_total_bytes": 4294967296,
+    "max_zip_members": 100000,
+    "max_uncompressed_bytes": 4294967296,
+    "max_manifest_bytes": 1048576,
+    "max_depth": 64,
+    "max_duration_seconds": 600,
+    "max_memory_bytes": 268435456,
+    "chunk_size_bytes": 1048576
+  },
+  "policy": {
+    "symlink_policy": "reject",
+    "on_unreadable": "fail",
+    "on_changed": "fail"
+  },
+  "database": {
+    "enabled": true,
+    "name": "example_db",
+    "options_file": "/home/example/private/backup-sentinel/database.cnf",
+    "dump_binary": "/usr/bin/mariadb-dump",
+    "options_profile": "mariadb-dump-full-v1",
+    "max_dump_bytes": 2147483648,
+    "expected_objects": {
+      "tables": [],
+      "views": [],
+      "triggers": [],
+      "routines": [],
+      "events": [],
+      "sequences": []
+    },
+    "inventory_file": "",
+    "require_innodb": true
+  },
+  "audit": {
+    "log_file": "/home/example/private/backup-sentinel/logs/audit.log",
+    "max_bytes": 1048576
+  }
+}

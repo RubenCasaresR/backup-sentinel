@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "system_id": "93000000-0000-4000-8000-000000000001",
+  "capture_label": "phase93-integral-001",
+  "environment": "LOCAL_LAB",
+  "data_classification": "FICTITIOUS",
+  "description": "Sistema integral ficticio para validar recuperacion de archivos y MariaDB."
+}

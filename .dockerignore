@@ -1,0 +1,13 @@
+.git
+.lab
+.env
+/backups/
+**/*.cnf
+**/__pycache__
+.pytest_cache
+.ruff_cache
+**/*.pem
+**/*.key
+**/*.agekey
+**/*.age
+**/*.sig

@@ -1,0 +1,135 @@
+{
+  "captured_at": "2026-12-04T17:00:51.622499+00:00",
+  "files": {
+    ".dockerignore": "33340fb9b3948d3709c13a1806523ff47b2e05915d3ca487138b862d92b999dd",
+    ".env.example": "9fb830dcf23be9ffa64259d842aaf211d6719b20bb3140954121d4d5451e1f6a",
+    ".gitattributes": "990529db140948dcaecd6f7c89fd00faac1f09657187165e3cf6e7efe31ee324",
+    ".gitignore": "9b195f5364204ddda575c8fb360d92905d186067e038ba4c821140fa825dd55d",
+    "README.md": "bec8e99595c3cedbda73649164d0d93025e0782b31146df9033969243da7db24",
+    "agent/bin/backup-sentinel": "10aa128538912b0a21447bbc9bb5cf9f51025531af3995060f02d9db4c064c6b",
+    "agent/bin/neubox-preflight": "ab81f2aa59bdc6b14a968358af2d47834a7a9f6e0cd666cd26b7a557c2fc031c",
+    "agent/bin/sentinel-remote": "f98278fab77044a2e92e3d12ea367d6387a4294e008b65e04c6e4f7d3d7c460a",
+    "agent/config/client.cnf.example": "be4c4fff6b533a093f320c3b68b0d0327ed8ab93a21ea45d36acf8c60bff4115",
+    "agent/config/config.json.example": "248af70699f10c1074ff9fd2cfaf27984a2ac49d0da4b063acfbccf1324d386b",
+    "agent/config/policy.json.example": "3bd7f9ca9f8d05596c20ba5180781c95d4869b16acce056de8e11758bf29c798",
+    "agent/lib/sentinel.py": "4c2528eefe35d38c16667463a4a1a7f5f608ac6ff82ff4aa83717e6fda620af3",
+    "agent/lib/sql_normalize.py": "990072e308875248f2090379922792afe8c56759cf284397e9712bcc63511acf",
+    "compose.yaml": "30b26d0c4860949d49312780ab80ea90c995c635b740ff2fb07902bb0446d88f",
+    "docs/architecture/agent-design.md": "25da52dd62123a103ba7854c241f9e265526f7dde2fab62ba35728e497b69ee4",
+    "docs/architecture/backup-format.md": "40c67dc42a3c23fbff4f638328f929370935130b5c9e8fe86fd8dece9e128dc1",
+    "docs/architecture/neubox-compatibility.md": "eee66285323ce3e639b9b7226248c99999e09eef7bc021cac835cd91d3712275",
+    "docs/architecture/neubox-runtime-profile.md": "e5919ad0a2638cda1bb747bd248c26afcf390ff14b208912fcdfc2ab0f3fc30e",
+    "docs/architecture/receiver-design.md": "e6f1910039cd37e2d3b9fc135dc27594b9f8062bc363d697f97d1b9d8e7d1ef1",
+    "docs/architecture/storage-design.md": "91b09b9c26134a049d82210d502d686a85aff032d180b91f373f0f43d4379f50",
+    "docs/architecture/system-overview.md": "9ff3e3883e65d13902e2c485986ab1ab1c923f50f92859628e0b6e6096892401",
+    "docs/architecture/transfer-protocol.md": "9606818079a205531d4a5a80571c6456a6b35c8065acf3068d7ad2c312a43879",
+    "docs/operations/neubox-preflight.md": "716c85ae0b7cc195314ad3321e4337b16212773ffcd51099fdb1e9531201b193",
+    "docs/releases/phase-1-report.md": "b6ee29d8c286f5f6dbadd70c6e0b5b97d9e927365ed6f86e7d1032db84c3569d",
+    "docs/releases/phase-2-report.md": "89f1ee06bbba112e15c851b7bc949f1bd7554ee5f558f8ac1d82e5360a0d658b",
+    "docs/security/cryptography-model.md": "62b5039fb1e1284b7af7872ab47eb90617e3073fe7b16858103e70aebb3b7366",
+    "docs/security/key-management.md": "f2548cafbeb051995d759c8ceca23e8b5bc602d760edfb7d733666658dba9b2d",
+    "docs/security/security-model.md": "d6478d7c1d287095ae0f2f7ebaff1b50c5b9f16e80564245bff1ec9f9571df5c",
+    "docs/security/threat-model.md": "9d81366ca6d2107b0db02da95578b06096dabc903bbb24caf3db9b0de71eba1a",
+    "docs/testing/performance-report.md": "6476e5f4478a6c7d690f4ee72811971e8b03de563984088e923796e7ddbcf730",
+    "docs/testing/phase-1-baseline.json": "705f387bc7784e3e44241f8da38456b4549435013f447011262488ad9ec73294",
+    "docs/testing/phase-1-evidence.json": "cd43fd5deb2789fe7c23ac520324971c9adaabd8b8f43fe1756f617751f003c0",
+    "docs/testing/phase-1-regression-review.md": "407c13df2a47453c23f646583e6c58185157baf34c617fcd7ff498970f4a7da1",
+    "docs/testing/phase-1-test-report.md": "19b8cd7992ad62d0e4735a0ce08fa219fed2a45956497e2510e0fd1de674b401",
+    "docs/testing/phase-2-evidence.json": "eb605348ed1f2453abc55a298adf2d2987d53754d119c18c49cafc7c5e78998e",
+    "docs/testing/phase-2-test-plan.md": "abd9c67d0bea6541e3d30507c2875963d92001b437cdab41c6bf0b5e6e15dfb9",
+    "docs/testing/phase-2-test-report.md": "38cf0d8c53a78375f165234c42860d4b59c2a93a78552ba23ecd861ded9e4cee",
+    "docs/testing/test-plan.md": "d8b59ba01a0ed548a248c977872b181e2454b8fce51dbfa544c851d1b3beba46",
+    "infrastructure/lab/Dockerfile": "18a347f3be1808f94a1c9f647ba8b52ab8a27ff44480c68ab1f5ec2a82844738",
+    "infrastructure/lab/init.sql": "4076e4348b3460080fa3b350f20fa8571d0977c7102dbbf00ba6721837f03bab",
+    "infrastructure/lab/receiver.Dockerfile": "9eaa55b3a22aa3d8e65b67c939dd4bddfda845b238cb3dabf41e1c0a7ed8d634",
+    "infrastructure/lab/restore.sql": "de15526b54b079d1b055faa9fe4032b59c601f83677277a124a20991748db2c8",
+    "infrastructure/lab/seed.py": "c896fcd6fb93b72ac0a0091216f7ef23fe0f8b715e6fbf1915cba4bf8161f170",
+    "receiver/__init__.py": "d5794379ba5e43c95922dec994c11a779b09f3e61e6146431e89cb5d26176e9a",
+    "receiver/app.py": "6c83b554722e5da778b33db1a0ea115740151cc63438e19f105237968ca8fbc8",
+    "receiver/requirements.lock": "77a47a927198f4126293b9739e3b120a7c09fc9e5c3f87b58f45f44a7c83edeb",
+    "receiver/requirements.txt": "d71a9a9208bb2fdc3d4aa477c820b2e7a5645a18486727b51090d99217913c7c",
+    "receiver/storage.py": "39922dba259cd9b758fc92c4e6887161e5df62da8101f5bcdb8dfbe328e90fd3",
+    "requirements-phase2.lock": "8b019ed1c600989da766ad920bc398a56921d8ac7436079b598dd5719c2943fc",
+    "requirements-phase2.txt": "2b8ef31069c05bf8da8a36639ce682a74ccee79186f929c1fbb987d8da73b0f1",
+    "scripts/baseline.py": "c486a2986797b1bcd606122b5425b8f8230875a403a4d2e46d74fa258bcf5618",
+    "scripts/bootstrap_phase2.py": "d8aeb96dc0b82a720f0f398679c70c2cb61bc0e733c637e569965df929adb0aa",
+    "scripts/dependency_summary.py": "098bd6781a3d20ba553f957af3bf628ef3a115838d5f049a99835b75aef539df",
+    "scripts/lab.py": "a5245029f84d0f3b3f27b085206b379eba42f29176fd299eed1654277e77358f",
+    "scripts/migrate_lab_privileges.py": "a02da23244ff5f231a05ae2d412fc01625a04fa0786e5032268946b7c732bfcd",
+    "scripts/performance_docker.py": "8824fd66409c0b05bbe95f7525c06194fd4f6e2ce69ed70c6b3770dc649a3de1",
+    "scripts/performance_fixture.py": "90af8d3b5b34c03cf83cd3be138a13521107066b1d8c4769c110005b0933943d",
+    "scripts/performance_phase2.py": "8b8ce65f6ec05f66eb25e07040bc08f0bcbcb7d8ca78984718b1b26d664dfca8",
+    "scripts/phase2_report.py": "5d0f0a3dd773b14f1687d1b020051a725efda1d6e423a99db05a807ebcba7053",
+    "scripts/report.py": "e7b26b22c98f4af5b16dddc710a1a3a362ee1f2b24fb2a7a97979b4d9ac933d4",
+    "scripts/security_review.py": "7f7418249710693c460b86fc467ad97568075443e7a7dda474298ba609471a4e",
+    "scripts/setup_phase2.py": "d3b69cceeaee249ef252795c9c9a63dad3fb0e2fd19490891a33124e6697e5b1",
+    "scripts/workspace_review.py": "b1b30c5134936ac027c8b8d78a27becb535bd3f0bca8fbac5f8a2e3984edf964",
+    "sentinel_core/__init__.py": "ff01d1d2ea645a62dc1cba06ee97ae41d8ef975fa72dc80e156dec14e2be88e8",
+    "sentinel_core/durable.py": "1f7e025e525ae8026d0345f4136b6fc357dc0f929297499fed9e69f8e6f9e7c4",
+    "sentinel_remote/__init__.py": "ac88496e4cad0ff87f28d71d0c1d3486bbdcf067a43720c0bc2191fddb71c0f1",
+    "sentinel_remote/age_limit.py": "b6801f237a1f321c059c2a5720bf46e61645a69440d83949030a9ccfef2636fd",
+    "sentinel_remote/cli.py": "f388d60dfa5a95409d3565d5f85cb33563657584805acf6bd5dcf8e2d1d8de45",
+    "sentinel_remote/client.py": "de858ceff04ef860295638f3640ec0e584396556dad8a8e546eb7744da6e9268",
+    "sentinel_remote/common.py": "301c9b53742dbf9c0eff3040027b6daa0784667cf42a43b19ca2069fb16ad3a0",
+    "sentinel_remote/crypto.py": "6d8de0c501ca49bea3939188c826eb98581b953dc9def2b256d359c897baf4c4",
+    "storage/__init__.py": "93cc9c1cca8e18dd9b5e3fd94135cecbb9dea93aa7afe7e32114c09afdc2897b",
+    "storage/contracts.py": "a7c63a3b466c77bd561f371cd19ed5b0ffe8e271ea0427fce2c5ff1baaa82eb9",
+    "storage/local.py": "693fd798dc88c35e46ad042c5b3325d83883cc660573fc3fa7aed9c68da2477a",
+    "tests/docker_phase2.py": "a94d9870295470c71f739f495b3a0f1cfb8aa7ac337fc3c01c0170279f730e8c",
+    "tests/run.py": "4df2148aedb346cddc6b1bc20e1f5480cd65dfcbefe90d74978b42730967818f",
+    "tests/test_phase2.py": "0b989cc981f54ba8501d9b0eb7c9e81722a6ec8ab22de79817b7991c2cf7fcd9"
+  },
+  "archive_sha256": "1f0e26e4afcda033b84a4bf9a0412aedd8cfff297666fe5ec6c4ffd79a1b9656",
+  "environment": {
+    "windows_identity": {
+      "returncode": 0,
+      "stdout": "consumidor-local\\USUARIO_LOCAL\r\n",
+      "stderr": ""
+    },
+    "wsl": {
+      "returncode": 0,
+      "stdout": "  NAME              STATE           VERSION\r\n* Ubuntu-24.04      Running         2\r\n  docker-desktop    Running         2\r\n",
+      "stderr": ""
+    },
+    "linux_identity": {
+      "returncode": 0,
+      "stdout": "uid=1000(USUARIO_LOCAL) gid=1000(USUARIO_LOCAL) groups=1000(USUARIO_LOCAL),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),1001(docker)\n",
+      "stderr": ""
+    },
+    "docker": {
+      "returncode": 0,
+      "stdout": "Client:\n Version:           29.4.3\n API version:       1.54\n Go version:        go1.26.2\n Git commit:        055a478\n Built:             Wed May  6 17:06:42 2026\n OS/Arch:           linux/amd64\n Context:           default\n\nServer: Docker Desktop 4.74.0 (227015)\n Engine:\n  Version:          29.4.3\n  API version:      1.54 (minimum version 1.40)\n  Go version:       go1.26.2\n  Git commit:       56be731\n  Built:            Wed May  6 17:07:37 2026\n  OS/Arch:          linux/amd64\n  Experimental:     false\n containerd:\n  Version:          v2.2.3\n  GitCommit:        77c84241c7cbdd9b4eca2591793e3d4f4317c590\n runc:\n  Version:          1.3.5\n  GitCommit:        v1.3.5-0-g488fc13e\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0\n",
+      "stderr": ""
+    },
+    "context": {
+      "returncode": 0,
+      "stdout": "default\n",
+      "stderr": ""
+    },
+    "compose": {
+      "returncode": 0,
+      "stdout": "Docker Compose version v5.1.3\n",
+      "stderr": ""
+    },
+    "lab_resources": {
+      "returncode": 0,
+      "stdout": "NAME                               IMAGE                                                                                  COMMAND                  SERVICE      CREATED        STATUS                     PORTS\nbackup-sentinel-lab-agent-1        backup-sentinel-lab-agent:phase1                                                       \"sleep infinity\"         agent        22 hours ago   Up About a minute          3306/tcp\nbackup-sentinel-lab-restore-db-1   mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476   \"docker-entrypoint.s\u2026\"   restore-db   22 hours ago   Up 2 minutes (healthy)     3306/tcp\nbackup-sentinel-lab-seed-1         backup-sentinel-lab-agent:phase1                                                       \"python3 /opt/sentin\u2026\"   seed         22 hours ago   Exited (0) 2 minutes ago   \nbackup-sentinel-lab-source-db-1    mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476   \"docker-entrypoint.s\u2026\"   source-db    22 hours ago   Up 2 minutes (healthy)     3306/tcp\n",
+      "stderr": ""
+    },
+    "space": {
+      "returncode": 0,
+      "stdout": "Filesystem         1B-blocks        Used     Available Use% Mounted on\n/dev/sdd       1081101176832 13269753856 1012839067648   2% /\n",
+      "stderr": ""
+    }
+  },
+  "git_status": {
+    "returncode": 0,
+    "stdout": "## No commits yet on main\n?? .dockerignore\n?? .env.example\n?? .gitattributes\n?? .gitignore\n?? README.md\n?? agent/\n?? compose.yaml\n?? docs/\n?? infrastructure/\n?? receiver/\n?? requirements-phase2.lock\n?? requirements-phase2.txt\n?? scripts/\n?? sentinel_core/\n?? sentinel_remote/\n?? storage/\n?? tests/\n",
+    "stderr": ""
+  },
+  "git_diff": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

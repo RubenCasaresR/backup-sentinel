@@ -1,0 +1,4 @@
+[client]
+user=CPANELUSER_bs_reader
+password=REPLACE_WITH_PRIVATE_DATABASE_PASSWORD
+host=localhost

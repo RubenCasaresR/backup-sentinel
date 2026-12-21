@@ -1,0 +1,9 @@
+# Remote agent uses stdlib + external age/OpenSSL/cURL; these are central/test tools.
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+cryptography>=50,<51
+pip>=26.2,<27
+pytest>=8,<10
+ruff>=0.11,<1
+bandit>=1.8,<2
+pip-audit>=2.9,<3

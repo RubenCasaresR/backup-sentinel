@@ -1,0 +1,7 @@
+{
+  "source_root": "/srv/sentinel-source",
+  "backup_root": "/srv/sentinel-backups",
+  "restore_root": "/srv/sentinel-recovery",
+  "source_db_host": "source-db",
+  "restore_db_host": "restore-db"
+}

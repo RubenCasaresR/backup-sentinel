@@ -1,0 +1,1458 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-04T16:48:46.305994+00:00",
+  "verdict": "NO-GO",
+  "production_authorized": false,
+  "baseline": {
+    "snapshot_sha256": "86f3710320dc23052d4c90795efccb6e51e84c9e276475dda10a6f695137ec30",
+    "snapshot_valid": true,
+    "original_tests_sha256": "4df2148aedb346cddc6b1bc20e1f5480cd65dfcbefe90d74978b42730967818f",
+    "original_tests_unchanged": true
+  },
+  "phase1_regression": {
+    "executed_at": "2026-12-04T15:44:42.323674+00:00",
+    "raw_summary": {
+      "PASS": 0,
+      "FAIL": 19,
+      "BLOCKED": 20
+    },
+    "gate": "BLOCKED",
+    "reason": "Docker Desktop daemon and WSL integration unavailable; raw failures are infrastructure errors",
+    "results": [
+      {
+        "id": 1,
+        "test": "Dependencias presentes y ausentes",
+        "status": "FAIL",
+        "seconds": 0.031
+      },
+      {
+        "id": 2,
+        "test": "Configuración válida",
+        "status": "FAIL",
+        "seconds": 0.037
+      },
+      {
+        "id": 3,
+        "test": "Configuración inválida e inyección inerte",
+        "status": "FAIL",
+        "seconds": 0.032
+      },
+      {
+        "id": 4,
+        "test": "Respaldo de archivos",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 5,
+        "test": "Respaldo de base de datos",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 6,
+        "test": "Archivos ocultos",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 7,
+        "test": "Binarios conservados",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 8,
+        "test": "Espacios y caracteres especiales",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 9,
+        "test": "Exclusiones",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 10,
+        "test": "Rutas autorizadas",
+        "status": "FAIL",
+        "seconds": 0.04
+      },
+      {
+        "id": 11,
+        "test": "Rechazo de enlaces peligrosos",
+        "status": "FAIL",
+        "seconds": 0.044
+      },
+      {
+        "id": 12,
+        "test": "Manifiesto estructurado",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 13,
+        "test": "SHA-256 y gzip",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 14,
+        "test": "Corrupción detectada",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 15,
+        "test": "Origen inexistente",
+        "status": "FAIL",
+        "seconds": 0.039
+      },
+      {
+        "id": 16,
+        "test": "Credenciales incorrectas",
+        "status": "FAIL",
+        "seconds": 0.042
+      },
+      {
+        "id": 17,
+        "test": "Base no disponible",
+        "status": "FAIL",
+        "seconds": 0.04
+      },
+      {
+        "id": 18,
+        "test": "Destino sin permisos",
+        "status": "FAIL",
+        "seconds": 0.032
+      },
+      {
+        "id": 19,
+        "test": "Fallo durante generación",
+        "status": "FAIL",
+        "seconds": 0.033
+      },
+      {
+        "id": 20,
+        "test": "Interrupción y limpieza de procesos",
+        "status": "FAIL",
+        "seconds": 0.034
+      },
+      {
+        "id": 21,
+        "test": "Bloqueo concurrente",
+        "status": "FAIL",
+        "seconds": 0.031
+      },
+      {
+        "id": 22,
+        "test": "Preservación de respaldos",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 23,
+        "test": "Restauración y comparación de archivos",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 24,
+        "test": "Restauración de base de datos",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 25,
+        "test": "Registros y claves foráneas",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 26,
+        "test": "Vistas, triggers, rutinas y eventos",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 27,
+        "test": "Traversal, rutas absolutas y enlaces de paquete",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 28,
+        "test": "Rechazo de restauración sobre origen",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 29,
+        "test": "Ausencia de secretos en logs y manifiestos",
+        "status": "FAIL",
+        "seconds": 0.031
+      },
+      {
+        "id": 30,
+        "test": "Respaldos incompletos rechazados",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 31,
+        "test": "Integral backup verify restore",
+        "status": "FAIL",
+        "seconds": 0.032
+      },
+      {
+        "id": 32,
+        "test": "ShellCheck",
+        "status": "FAIL",
+        "seconds": 0.033
+      },
+      {
+        "id": 33,
+        "test": "Sintaxis Bash",
+        "status": "FAIL",
+        "seconds": 0.034
+      },
+      {
+        "id": 34,
+        "test": "Rechazo de tablas no transaccionales",
+        "status": "FAIL",
+        "seconds": 0.032
+      },
+      {
+        "id": 35,
+        "test": "Rechazo de secretos con permisos abiertos",
+        "status": "FAIL",
+        "seconds": 0.035
+      },
+      {
+        "id": 36,
+        "test": "Fallo del productor SQL en pipeline",
+        "status": "FAIL",
+        "seconds": 0.032
+      },
+      {
+        "id": 37,
+        "test": "Escape indirecto mediante symlinks",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 38,
+        "test": "SQL alterado no ejecuta comandos locales",
+        "status": "BLOCKED",
+        "seconds": 0
+      },
+      {
+        "id": 39,
+        "test": "Recuperación sin archivos, BD ni credenciales del origen",
+        "status": "BLOCKED",
+        "seconds": 0
+      }
+    ]
+  },
+  "phase2": {
+    "mandatory_summary": {
+      "PASS": 33,
+      "FAIL": 0,
+      "BLOCKED": 5
+    },
+    "additional_summary": {
+      "PASS": 10,
+      "FAIL": 0,
+      "BLOCKED": 0
+    },
+    "summary": {
+      "PASS": 43,
+      "FAIL": 0,
+      "BLOCKED": 5
+    },
+    "results": [
+      {
+        "id": 1,
+        "test": "test_01_missing_dependency",
+        "status": "PASS",
+        "seconds": 0.657,
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "test": "test_02_incompatible_profile",
+        "status": "PASS",
+        "seconds": 0.059,
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "test": "test_03_encrypt",
+        "status": "PASS",
+        "seconds": 0.139,
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "test": "test_04_decrypt",
+        "status": "PASS",
+        "seconds": 0.147,
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "test": "test_05_wrong_key",
+        "status": "PASS",
+        "seconds": 0.128,
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "test": "test_06_altered_ciphertext_aead",
+        "status": "PASS",
+        "seconds": 0.251,
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "test": "test_07_altered_authenticated_manifest",
+        "status": "PASS",
+        "seconds": 0.149,
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "test": "test_08_rotation",
+        "status": "PASS",
+        "seconds": 0.928,
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "test": "test_09_historical_key",
+        "status": "PASS",
+        "seconds": 0.373,
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "test": "test_10_recovery_private_keys_not_on_agent",
+        "status": "BLOCKED",
+        "seconds": 0.049,
+        "detail": "Sender key directories checked; actual Docker mount isolation BLOCKED: daemon unavailable"
+      },
+      {
+        "id": 11,
+        "test": "test_11_valid_authentication",
+        "status": "PASS",
+        "seconds": 0.148,
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "test": "test_12_invalid_authentication",
+        "status": "PASS",
+        "seconds": 0.035,
+        "detail": ""
+      },
+      {
+        "id": 13,
+        "test": "test_13_revoked_credential",
+        "status": "PASS",
+        "seconds": 0.141,
+        "detail": ""
+      },
+      {
+        "id": 14,
+        "test": "test_14_replay",
+        "status": "PASS",
+        "seconds": 0.229,
+        "detail": ""
+      },
+      {
+        "id": 15,
+        "test": "test_15_cross_agent",
+        "status": "PASS",
+        "seconds": 0.205,
+        "detail": ""
+      },
+      {
+        "id": 16,
+        "test": "test_16_invalid_tls",
+        "status": "PASS",
+        "seconds": 0.033,
+        "detail": ""
+      },
+      {
+        "id": 17,
+        "test": "test_17_complete_transfer",
+        "status": "PASS",
+        "seconds": 0.68,
+        "detail": ""
+      },
+      {
+        "id": 18,
+        "test": "test_18_interrupted_transfer",
+        "status": "PASS",
+        "seconds": 1.102,
+        "detail": ""
+      },
+      {
+        "id": 19,
+        "test": "test_19_resume_transfer",
+        "status": "PASS",
+        "seconds": 0.78,
+        "detail": ""
+      },
+      {
+        "id": 20,
+        "test": "test_20_duplicate_block",
+        "status": "PASS",
+        "seconds": 0.467,
+        "detail": ""
+      },
+      {
+        "id": 21,
+        "test": "test_21_altered_block",
+        "status": "PASS",
+        "seconds": 0.366,
+        "detail": ""
+      },
+      {
+        "id": 22,
+        "test": "test_22_missing_block",
+        "status": "PASS",
+        "seconds": 0.231,
+        "detail": ""
+      },
+      {
+        "id": 23,
+        "test": "test_23_concurrent_requests",
+        "status": "PASS",
+        "seconds": 0.814,
+        "detail": ""
+      },
+      {
+        "id": 24,
+        "test": "test_24_overwrite",
+        "status": "PASS",
+        "seconds": 0.653,
+        "detail": ""
+      },
+      {
+        "id": 25,
+        "test": "test_25_manipulated_paths",
+        "status": "PASS",
+        "seconds": 0.114,
+        "detail": ""
+      },
+      {
+        "id": 26,
+        "test": "test_26_size_limit",
+        "status": "PASS",
+        "seconds": 0.137,
+        "detail": ""
+      },
+      {
+        "id": 27,
+        "test": "test_27_quota_limit",
+        "status": "PASS",
+        "seconds": 0.127,
+        "detail": ""
+      },
+      {
+        "id": 28,
+        "test": "test_28_storage_permissions",
+        "status": "PASS",
+        "seconds": 0.108,
+        "detail": ""
+      },
+      {
+        "id": 29,
+        "test": "test_29_receiver_crash",
+        "status": "PASS",
+        "seconds": 1.203,
+        "detail": ""
+      },
+      {
+        "id": 30,
+        "test": "test_30_restart_persistent_state",
+        "status": "PASS",
+        "seconds": 1.524,
+        "detail": ""
+      },
+      {
+        "id": 31,
+        "test": "test_31_lost_final_response",
+        "status": "PASS",
+        "seconds": 0.852,
+        "detail": ""
+      },
+      {
+        "id": 32,
+        "test": "test_32_history_retained",
+        "status": "PASS",
+        "seconds": 1.25,
+        "detail": ""
+      },
+      {
+        "id": 33,
+        "test": "test_33_partial_not_published",
+        "status": "PASS",
+        "seconds": 0.254,
+        "detail": ""
+      },
+      {
+        "id": 34,
+        "test": "test_34_no_secrets_in_logs",
+        "status": "PASS",
+        "seconds": 0.592,
+        "detail": ""
+      },
+      {
+        "id": 35,
+        "test": "test_35_remote_encrypted_sql_restore",
+        "status": "BLOCKED",
+        "seconds": 0.032,
+        "detail": "MariaDB/Docker recovery integration BLOCKED: Docker daemon unavailable"
+      },
+      {
+        "id": 36,
+        "test": "test_36_remote_restore_without_source",
+        "status": "BLOCKED",
+        "seconds": 0.034,
+        "detail": "MariaDB/Docker recovery integration BLOCKED: Docker daemon unavailable"
+      },
+      {
+        "id": 37,
+        "test": "test_37_progressive_performance",
+        "status": "BLOCKED",
+        "seconds": 0.0,
+        "detail": "Full Docker/MariaDB benchmark BLOCKED; file-only metrics are in .lab/phase2/performance.json"
+      },
+      {
+        "id": 38,
+        "test": "test_38_full_pipeline",
+        "status": "BLOCKED",
+        "seconds": 0.034,
+        "detail": "MariaDB/Docker recovery integration BLOCKED: Docker daemon unavailable"
+      },
+      {
+        "id": 39,
+        "test": "test_39_audit_durable_no_replace",
+        "status": "PASS",
+        "seconds": 0.029,
+        "detail": ""
+      },
+      {
+        "id": 40,
+        "test": "test_40_audit_definer_lexical_state",
+        "status": "PASS",
+        "seconds": 0.0,
+        "detail": ""
+      },
+      {
+        "id": 41,
+        "test": "test_41_low_spool_budget",
+        "status": "PASS",
+        "seconds": 0.077,
+        "detail": ""
+      },
+      {
+        "id": 42,
+        "test": "test_42_http_credential_rotation",
+        "status": "PASS",
+        "seconds": 0.84,
+        "detail": ""
+      },
+      {
+        "id": 43,
+        "test": "test_43_sender_process_restart",
+        "status": "PASS",
+        "seconds": 0.887,
+        "detail": ""
+      },
+      {
+        "id": 44,
+        "test": "test_44_crash_after_publication_before_journal_commit",
+        "status": "PASS",
+        "seconds": 0.275,
+        "detail": ""
+      },
+      {
+        "id": 45,
+        "test": "test_45_local_sender_lock_preserves_state",
+        "status": "PASS",
+        "seconds": 0.092,
+        "detail": ""
+      },
+      {
+        "id": 46,
+        "test": "test_46_fsync_failure_prevents_publication",
+        "status": "PASS",
+        "seconds": 0.003,
+        "detail": ""
+      },
+      {
+        "id": 47,
+        "test": "test_47_normalizer_pipeline_failure",
+        "status": "PASS",
+        "seconds": 0.089,
+        "detail": ""
+      },
+      {
+        "id": 48,
+        "test": "test_48_no_plaintext_degradation",
+        "status": "PASS",
+        "seconds": 0.408,
+        "detail": ""
+      }
+    ]
+  },
+  "performance_files_only": {
+    "executed_at": "2026-12-04T16:21:35.044874+00:00",
+    "results": [
+      {
+        "status": "PASS",
+        "scope": "actual file archive + age + authenticated HTTPS/cURL + file restoration; SQL not benchmarked",
+        "original_bytes": 10485760,
+        "compressed_bytes": 2636820,
+        "encrypted_bytes": 2653000,
+        "generation_seconds": 7.636400005139876e-05,
+        "source_reused_read_only": true,
+        "creation_seconds": 0.10197250300006999,
+        "encryption_seconds": 0.11501037099969835,
+        "transfer_seconds": 0.3764508730000671,
+        "verification_seconds": 0.029639760999998543,
+        "decryption_seconds": 0.09133667300011439,
+        "restoration_seconds": 0.11146804800000609,
+        "max_process_rss_kib": 62356,
+        "memory_measurement": "largest process high-water RSS (getrusage), not aggregate cgroup memory",
+        "peak_working_disk_bytes": 31592902,
+        "disk_measurement": "all source+backup+spool+remote+decoded+restored bytes in this case, sampled at 100ms plus final sample",
+        "transfer_mib_per_second": 6.720924675409985,
+        "remote_object_id": "05b109da-af16-41d8-9dea-38e5104f2e1f",
+        "source_retained": "/ruta/al/proyecto/backup-sentinel/.lab/phase2/performance-runs/58f99245-1c05-4b27-ba86-fe1828071fcb/10485760/source",
+        "recovery_directory": "/ruta/al/proyecto/backup-sentinel/.lab/phase2/performance-runs/82a9fb1d-ea71-413d-b72a-6431f9310bf6/10485760/restored/files",
+        "cryptography_version": "50.0.2",
+        "worker_wall_seconds": 1.7551668850001079
+      },
+      {
+        "status": "PASS",
+        "scope": "actual file archive + age + authenticated HTTPS/cURL + file restoration; SQL not benchmarked",
+        "original_bytes": 104857600,
+        "compressed_bytes": 26351805,
+        "encrypted_bytes": 26374632,
+        "generation_seconds": 5.337099992175354e-05,
+        "source_reused_read_only": true,
+        "creation_seconds": 0.9446691130001454,
+        "encryption_seconds": 0.602204810999865,
+        "transfer_seconds": 1.4258808459999273,
+        "verification_seconds": 0.270255313999769,
+        "decryption_seconds": 0.7445774910002001,
+        "restoration_seconds": 1.0906079549999959,
+        "max_process_rss_kib": 62756,
+        "memory_measurement": "largest process high-water RSS (getrusage), not aggregate cgroup memory",
+        "peak_working_disk_bytes": 315210174,
+        "disk_measurement": "all source+backup+spool+remote+decoded+restored bytes in this case, sampled at 100ms plus final sample",
+        "transfer_mib_per_second": 17.640190071721946,
+        "remote_object_id": "e5395299-dd6a-4b94-b3f7-7f0e66bb5090",
+        "source_retained": "/ruta/al/proyecto/backup-sentinel/.lab/phase2/performance-runs/58f99245-1c05-4b27-ba86-fe1828071fcb/104857600/source",
+        "recovery_directory": "/ruta/al/proyecto/backup-sentinel/.lab/phase2/performance-runs/82a9fb1d-ea71-413d-b72a-6431f9310bf6/104857600/restored/files",
+        "cryptography_version": "50.0.2",
+        "worker_wall_seconds": 6.162645770999916
+      },
+      {
+        "status": "PASS",
+        "scope": "actual file archive + age + authenticated HTTPS/cURL + file restoration; SQL not benchmarked",
+        "original_bytes": 524288000,
+        "compressed_bytes": 131749992,
+        "encrypted_bytes": 131790440,
+        "generation_seconds": 5.1292999614815926e-05,
+        "source_reused_read_only": true,
+        "creation_seconds": 5.291554815999916,
+        "encryption_seconds": 3.4087488780000967,
+        "transfer_seconds": 8.898292502000004,
+        "verification_seconds": 1.4245953140002712,
+        "decryption_seconds": 5.500932041000397,
+        "restoration_seconds": 5.3140540710001005,
+        "max_process_rss_kib": 62628,
+        "memory_measurement": "largest process high-water RSS (getrusage), not aggregate cgroup memory",
+        "peak_working_disk_bytes": 1575700351,
+        "disk_measurement": "all source+backup+spool+remote+decoded+restored bytes in this case, sampled at 100ms plus final sample",
+        "transfer_mib_per_second": 14.124637704102172,
+        "remote_object_id": "677f807a-1473-4096-9f68-12a1fa744932",
+        "source_retained": "/ruta/al/proyecto/backup-sentinel/.lab/phase2/performance-runs/58f99245-1c05-4b27-ba86-fe1828071fcb/524288000/source",
+        "recovery_directory": "/ruta/al/proyecto/backup-sentinel/.lab/phase2/performance-runs/82a9fb1d-ea71-413d-b72a-6431f9310bf6/524288000/restored/files",
+        "cryptography_version": "50.0.2",
+        "worker_wall_seconds": 31.885724184000082
+      },
+      {
+        "status": "PASS",
+        "scope": "actual file archive + age + authenticated HTTPS/cURL + file restoration; SQL not benchmarked",
+        "original_bytes": 1073741824,
+        "compressed_bytes": 269823668,
+        "encrypted_bytes": 269900312,
+        "generation_seconds": 7.151999989218893e-05,
+        "source_reused_read_only": true,
+        "creation_seconds": 12.519205121999676,
+        "encryption_seconds": 13.4708371480001,
+        "transfer_seconds": 23.005447380000078,
+        "verification_seconds": 2.8431836670001758,
+        "decryption_seconds": 8.428049091000048,
+        "restoration_seconds": 17.498782936000225,
+        "max_process_rss_kib": 62912,
+        "memory_measurement": "largest process high-water RSS (getrusage), not aggregate cgroup memory",
+        "peak_working_disk_bytes": 3226977056,
+        "disk_measurement": "all source+backup+spool+remote+decoded+restored bytes in this case, sampled at 100ms plus final sample",
+        "transfer_mib_per_second": 11.18852380015888,
+        "remote_object_id": "99c4d736-2593-4081-bffa-4ac8c8e8c29f",
+        "source_retained": "/ruta/al/proyecto/backup-sentinel/.lab/phase2/performance-runs/58f99245-1c05-4b27-ba86-fe1828071fcb/1073741824/source",
+        "recovery_directory": "/ruta/al/proyecto/backup-sentinel/.lab/phase2/performance-runs/82a9fb1d-ea71-413d-b72a-6431f9310bf6/1073741824/restored/files",
+        "cryptography_version": "50.0.2",
+        "worker_wall_seconds": 81.0814869830001
+      }
+    ],
+    "sql_recovery_benchmarked": false,
+    "host_free_bytes_at_start": 11214385152,
+    "run_directory": "/ruta/al/proyecto/backup-sentinel/.lab/phase2/performance-runs/82a9fb1d-ea71-413d-b72a-6431f9310bf6",
+    "note": "No production data or external server. Sources/history retained. Full SQL/Docker performance remains BLOCKED."
+  },
+  "performance_docker_sql": null,
+  "static_checks": [
+    {
+      "name": "Python AST all project source",
+      "returncode": 0,
+      "files": 33
+    },
+    {
+      "name": "bash -n agent/bin/backup-sentinel",
+      "command": [
+        "bash",
+        "-n",
+        "agent/bin/backup-sentinel"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "bash -n agent/bin/sentinel-remote",
+      "command": [
+        "bash",
+        "-n",
+        "agent/bin/sentinel-remote"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "bash -n agent/bin/neubox-preflight",
+      "command": [
+        "bash",
+        "-n",
+        "agent/bin/neubox-preflight"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ShellCheck",
+      "command": [
+        "shellcheck",
+        "agent/bin/backup-sentinel",
+        "agent/bin/sentinel-remote",
+        "agent/bin/neubox-preflight"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "Ruff correctness",
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--select",
+        "E4,E9,F",
+        "--ignore",
+        "E402",
+        "sentinel_core",
+        "sentinel_remote",
+        "receiver",
+        "storage",
+        "agent/lib",
+        "scripts",
+        "tests/test_phase2.py",
+        "tests/docker_phase2.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "Bandit unfiltered",
+      "command": [
+        "bandit",
+        "-r",
+        "sentinel_core",
+        "sentinel_remote",
+        "receiver",
+        "storage",
+        "agent/lib",
+        "-f",
+        "json",
+        "-o",
+        "/ruta/al/proyecto/backup-sentinel/.lab/phase2/bandit.json"
+      ],
+      "returncode": 1
+    },
+    {
+      "name": "Python package advisory audit",
+      "command": [
+        "/ruta/al/proyecto/backup-sentinel/.lab/venv/bin/python",
+        "-m",
+        "pip_audit",
+        "--format",
+        "json",
+        "--output",
+        "/ruta/al/proyecto/backup-sentinel/.lab/phase2/dependency-audit.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "pip check",
+      "command": [
+        "/ruta/al/proyecto/backup-sentinel/.lab/venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "Git secret exclusions",
+      "command": [
+        "git",
+        "check-ignore",
+        ".lab/phase2/sender-a/auth-v1.key",
+        ".lab/phase2/recovery/identity-v1.agekey",
+        ".lab/phase2/receiver/registry.json",
+        "execution.log",
+        "backups/sample/files.tar.gz"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "Passive transfer-only profile",
+      "command": [
+        "bash",
+        "agent/bin/neubox-preflight",
+        "transfer-only-v1"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "Compose configuration validation",
+      "command": [
+        "/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe",
+        "compose",
+        "-p",
+        "backup-sentinel-lab",
+        "config",
+        "--quiet"
+      ],
+      "returncode": 0
+    }
+  ],
+  "bandit_findings_unfiltered": [
+    {
+      "filename": "agent/lib/sentinel.py",
+      "line_number": 14,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "Consider possible security implications associated with the subprocess module."
+    },
+    {
+      "filename": "agent/lib/sentinel.py",
+      "line_number": 135,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "Starting a process with a partial executable path"
+    },
+    {
+      "filename": "agent/lib/sentinel.py",
+      "line_number": 135,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "subprocess call - check for execution of untrusted input."
+    },
+    {
+      "filename": "agent/lib/sentinel.py",
+      "line_number": 146,
+      "test_id": "B608",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "LOW",
+      "issue_text": "Possible SQL injection vector through string-based query construction."
+    },
+    {
+      "filename": "agent/lib/sentinel.py",
+      "line_number": 148,
+      "test_id": "B608",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "LOW",
+      "issue_text": "Possible SQL injection vector through string-based query construction."
+    },
+    {
+      "filename": "agent/lib/sentinel.py",
+      "line_number": 170,
+      "test_id": "B608",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "LOW",
+      "issue_text": "Possible SQL injection vector through string-based query construction."
+    },
+    {
+      "filename": "sentinel_remote/age_limit.py",
+      "line_number": 10,
+      "test_id": "B606",
+      "issue_severity": "LOW",
+      "issue_confidence": "MEDIUM",
+      "issue_text": "Starting a process without a shell."
+    },
+    {
+      "filename": "sentinel_remote/age_limit.py",
+      "line_number": 10,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "Starting a process with a partial executable path"
+    },
+    {
+      "filename": "sentinel_remote/client.py",
+      "line_number": 8,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "Consider possible security implications associated with the subprocess module."
+    },
+    {
+      "filename": "sentinel_remote/client.py",
+      "line_number": 88,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "Starting a process with a partial executable path"
+    },
+    {
+      "filename": "sentinel_remote/client.py",
+      "line_number": 88,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "subprocess call - check for execution of untrusted input."
+    },
+    {
+      "filename": "sentinel_remote/crypto.py",
+      "line_number": 4,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "Consider possible security implications associated with the subprocess module."
+    },
+    {
+      "filename": "sentinel_remote/crypto.py",
+      "line_number": 22,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "subprocess call - check for execution of untrusted input."
+    },
+    {
+      "filename": "sentinel_remote/crypto.py",
+      "line_number": 65,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "subprocess call - check for execution of untrusted input."
+    },
+    {
+      "filename": "sentinel_remote/crypto.py",
+      "line_number": 100,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "Starting a process with a partial executable path"
+    },
+    {
+      "filename": "sentinel_remote/crypto.py",
+      "line_number": 100,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "issue_text": "subprocess call - check for execution of untrusted input."
+    }
+  ],
+  "bandit_metrics": {
+    "CONFIDENCE.HIGH": 12,
+    "CONFIDENCE.LOW": 3,
+    "CONFIDENCE.MEDIUM": 1,
+    "CONFIDENCE.UNDEFINED": 0,
+    "SEVERITY.HIGH": 0,
+    "SEVERITY.LOW": 13,
+    "SEVERITY.MEDIUM": 3,
+    "SEVERITY.UNDEFINED": 0,
+    "loc": 1194,
+    "nosec": 0,
+    "skipped_tests": 0
+  },
+  "bandit_triage": "B404/B603/B607/B606: declared executables and argv without shell, trusted operator PATH. B608: source metadata encoded as hex or backtick-escaped identifiers; no HTTP interpolation. Kept as warnings, not a clean scan.",
+  "dependency_audit": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "advisories": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "advisories": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "advisories": []
+    },
+    {
+      "name": "bandit",
+      "version": "1.9.4",
+      "advisories": []
+    },
+    {
+      "name": "boolean-py",
+      "version": "5.0",
+      "advisories": []
+    },
+    {
+      "name": "cachecontrol",
+      "version": "0.15.0",
+      "advisories": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "advisories": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "advisories": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "advisories": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "advisories": []
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "advisories": []
+    },
+    {
+      "name": "cyclonedx-python-lib",
+      "version": "11.14.0",
+      "advisories": []
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "advisories": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.1",
+      "advisories": []
+    },
+    {
+      "name": "filelock",
+      "version": "4.3.2",
+      "advisories": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "advisories": []
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "advisories": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "advisories": []
+    },
+    {
+      "name": "license-expression",
+      "version": "30.4.4",
+      "advisories": []
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "advisories": []
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "advisories": []
+    },
+    {
+      "name": "msgpack",
+      "version": "1.2.4",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.3",
+      "advisories": []
+    },
+    {
+      "name": "packageurl-python",
+      "version": "0.17.6",
+      "advisories": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "advisories": []
+    },
+    {
+      "name": "pip",
+      "version": "26.3",
+      "advisories": []
+    },
+    {
+      "name": "pip-api",
+      "version": "0.0.35",
+      "advisories": []
+    },
+    {
+      "name": "pip-audit",
+      "version": "2.10.1",
+      "advisories": []
+    },
+    {
+      "name": "pip-requirements-parser",
+      "version": "32.0.1",
+      "advisories": []
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.14.9",
+      "advisories": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "advisories": []
+    },
+    {
+      "name": "py-serializable",
+      "version": "2.2.0",
+      "advisories": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "advisories": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "advisories": []
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "advisories": []
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "advisories": []
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "advisories": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "advisories": []
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "advisories": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "advisories": []
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "advisories": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.6",
+      "advisories": []
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "advisories": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "advisories": []
+    },
+    {
+      "name": "stevedore",
+      "version": "5.10.0",
+      "advisories": []
+    },
+    {
+      "name": "tomli",
+      "version": "2.5.0",
+      "advisories": []
+    },
+    {
+      "name": "tomli-w",
+      "version": "1.2.0",
+      "advisories": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "advisories": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "advisories": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "advisories": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "advisories": []
+    }
+  ],
+  "initial_dependency_findings_corrected": [
+    {
+      "name": "cryptography",
+      "version": "49.0.0",
+      "advisories": [
+        "PYSEC-2026-3552",
+        "PYSEC-2026-3552"
+      ]
+    },
+    {
+      "name": "pip",
+      "version": "24.0",
+      "advisories": [
+        "PYSEC-2026-1795",
+        "PYSEC-2026-1796",
+        "PYSEC-2026-2875",
+        "PYSEC-2026-2876",
+        "PYSEC-2026-196",
+        "PYSEC-2026-1795",
+        "PYSEC-2026-1796",
+        "PYSEC-2026-196",
+        "PYSEC-2026-2875",
+        "PYSEC-2026-2876",
+        "PYSEC-2026-3721",
+        "PYSEC-2026-3721"
+      ]
+    }
+  ],
+  "python_packages": {
+    "fastapi": "0.165.1",
+    "uvicorn": "0.55.0",
+    "starlette": "1.10.0",
+    "cryptography": "50.0.2",
+    "pytest": "9.2.0",
+    "pip": "26.3",
+    "ruff": "0.17.6",
+    "bandit": "1.9.4",
+    "pip-audit": "2.10.1"
+  },
+  "binary_versions": {
+    "python": {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "Python 3.12.3",
+      "stderr": ""
+    },
+    "age": {
+      "command": [
+        "age",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "1.1.1",
+      "stderr": ""
+    },
+    "openssl": {
+      "command": [
+        "openssl",
+        "version"
+      ],
+      "returncode": 0,
+      "stdout": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "stderr": ""
+    },
+    "curl": {
+      "command": [
+        "curl",
+        "--disable",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10\nRelease-Date: 2023-12-06, security patched: 8.5.0-2ubuntu10.16\nProtocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtmp rtsp scp sftp smb smbs smtp smtps telnet tftp\nFeatures: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets zstd",
+      "stderr": ""
+    },
+    "bash": {
+      "command": [
+        "bash",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)\nCopyright (C) 2022 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\n\nThis is free software; you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.",
+      "stderr": ""
+    },
+    "shellcheck": {
+      "command": [
+        "shellcheck",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "ShellCheck - shell script analysis tool\nversion: 0.9.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net",
+      "stderr": ""
+    }
+  },
+  "modified_baseline_files": [
+    ".dockerignore",
+    ".gitignore",
+    "README.md",
+    "agent/bin/backup-sentinel",
+    "agent/lib/sentinel.py",
+    "compose.yaml",
+    "docs/architecture/agent-design.md",
+    "docs/architecture/backup-format.md",
+    "docs/architecture/neubox-compatibility.md",
+    "docs/architecture/system-overview.md",
+    "docs/security/security-model.md",
+    "infrastructure/lab/Dockerfile",
+    "infrastructure/lab/init.sql",
+    "infrastructure/lab/seed.py"
+  ],
+  "source_sha256": {
+    "agent/bin/backup-sentinel": "10aa128538912b0a21447bbc9bb5cf9f51025531af3995060f02d9db4c064c6b",
+    "agent/bin/neubox-preflight": "ab81f2aa59bdc6b14a968358af2d47834a7a9f6e0cd666cd26b7a557c2fc031c",
+    "agent/bin/sentinel-remote": "f98278fab77044a2e92e3d12ea367d6387a4294e008b65e04c6e4f7d3d7c460a",
+    "agent/lib/sentinel.py": "4c2528eefe35d38c16667463a4a1a7f5f608ac6ff82ff4aa83717e6fda620af3",
+    "agent/lib/sql_normalize.py": "990072e308875248f2090379922792afe8c56759cf284397e9712bcc63511acf",
+    "compose.yaml": "30b26d0c4860949d49312780ab80ea90c995c635b740ff2fb07902bb0446d88f",
+    "infrastructure/lab/Dockerfile": "18a347f3be1808f94a1c9f647ba8b52ab8a27ff44480c68ab1f5ec2a82844738",
+    "infrastructure/lab/init.sql": "4076e4348b3460080fa3b350f20fa8571d0977c7102dbbf00ba6721837f03bab",
+    "infrastructure/lab/receiver.Dockerfile": "9eaa55b3a22aa3d8e65b67c939dd4bddfda845b238cb3dabf41e1c0a7ed8d634",
+    "infrastructure/lab/seed.py": "c896fcd6fb93b72ac0a0091216f7ef23fe0f8b715e6fbf1915cba4bf8161f170",
+    "receiver/__init__.py": "d5794379ba5e43c95922dec994c11a779b09f3e61e6146431e89cb5d26176e9a",
+    "receiver/app.py": "6c83b554722e5da778b33db1a0ea115740151cc63438e19f105237968ca8fbc8",
+    "receiver/requirements.lock": "77a47a927198f4126293b9739e3b120a7c09fc9e5c3f87b58f45f44a7c83edeb",
+    "receiver/requirements.txt": "d71a9a9208bb2fdc3d4aa477c820b2e7a5645a18486727b51090d99217913c7c",
+    "receiver/storage.py": "39922dba259cd9b758fc92c4e6887161e5df62da8101f5bcdb8dfbe328e90fd3",
+    "requirements-phase2.lock": "8b019ed1c600989da766ad920bc398a56921d8ac7436079b598dd5719c2943fc",
+    "requirements-phase2.txt": "2b8ef31069c05bf8da8a36639ce682a74ccee79186f929c1fbb987d8da73b0f1",
+    "scripts/baseline.py": "c486a2986797b1bcd606122b5425b8f8230875a403a4d2e46d74fa258bcf5618",
+    "scripts/bootstrap_phase2.py": "d8aeb96dc0b82a720f0f398679c70c2cb61bc0e733c637e569965df929adb0aa",
+    "scripts/dependency_summary.py": "098bd6781a3d20ba553f957af3bf628ef3a115838d5f049a99835b75aef539df",
+    "scripts/lab.py": "a5245029f84d0f3b3f27b085206b379eba42f29176fd299eed1654277e77358f",
+    "scripts/migrate_lab_privileges.py": "a02da23244ff5f231a05ae2d412fc01625a04fa0786e5032268946b7c732bfcd",
+    "scripts/performance_docker.py": "8824fd66409c0b05bbe95f7525c06194fd4f6e2ce69ed70c6b3770dc649a3de1",
+    "scripts/performance_fixture.py": "90af8d3b5b34c03cf83cd3be138a13521107066b1d8c4769c110005b0933943d",
+    "scripts/performance_phase2.py": "8b8ce65f6ec05f66eb25e07040bc08f0bcbcb7d8ca78984718b1b26d664dfca8",
+    "scripts/phase2_report.py": "5d0f0a3dd773b14f1687d1b020051a725efda1d6e423a99db05a807ebcba7053",
+    "scripts/report.py": "e7b26b22c98f4af5b16dddc710a1a3a362ee1f2b24fb2a7a97979b4d9ac933d4",
+    "scripts/security_review.py": "7f7418249710693c460b86fc467ad97568075443e7a7dda474298ba609471a4e",
+    "scripts/setup_phase2.py": "d3b69cceeaee249ef252795c9c9a63dad3fb0e2fd19490891a33124e6697e5b1",
+    "scripts/workspace_review.py": "b1b30c5134936ac027c8b8d78a27becb535bd3f0bca8fbac5f8a2e3984edf964",
+    "sentinel_core/__init__.py": "ff01d1d2ea645a62dc1cba06ee97ae41d8ef975fa72dc80e156dec14e2be88e8",
+    "sentinel_core/durable.py": "1f7e025e525ae8026d0345f4136b6fc357dc0f929297499fed9e69f8e6f9e7c4",
+    "sentinel_remote/__init__.py": "ac88496e4cad0ff87f28d71d0c1d3486bbdcf067a43720c0bc2191fddb71c0f1",
+    "sentinel_remote/age_limit.py": "b6801f237a1f321c059c2a5720bf46e61645a69440d83949030a9ccfef2636fd",
+    "sentinel_remote/cli.py": "f388d60dfa5a95409d3565d5f85cb33563657584805acf6bd5dcf8e2d1d8de45",
+    "sentinel_remote/client.py": "de858ceff04ef860295638f3640ec0e584396556dad8a8e546eb7744da6e9268",
+    "sentinel_remote/common.py": "301c9b53742dbf9c0eff3040027b6daa0784667cf42a43b19ca2069fb16ad3a0",
+    "sentinel_remote/crypto.py": "6d8de0c501ca49bea3939188c826eb98581b953dc9def2b256d359c897baf4c4",
+    "storage/__init__.py": "93cc9c1cca8e18dd9b5e3fd94135cecbb9dea93aa7afe7e32114c09afdc2897b",
+    "storage/contracts.py": "a7c63a3b466c77bd561f371cd19ed5b0ffe8e271ea0427fce2c5ff1baaa82eb9",
+    "storage/local.py": "693fd798dc88c35e46ad042c5b3325d83883cc660573fc3fa7aed9c68da2477a",
+    "tests/docker_phase2.py": "a94d9870295470c71f739f495b3a0f1cfb8aa7ac337fc3c01c0170279f730e8c",
+    "tests/run.py": "4df2148aedb346cddc6b1bc20e1f5480cd65dfcbefe90d74978b42730967818f",
+    "tests/test_phase2.py": "0b989cc981f54ba8501d9b0eb7c9e81722a6ec8ab22de79817b7991c2cf7fcd9"
+  },
+  "git_status": {
+    "command": [
+      "git",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "returncode": 0,
+    "stdout": "## No commits yet on main\n?? .dockerignore\n?? .env.example\n?? .gitattributes\n?? .gitignore\n?? README.md\n?? agent/\n?? compose.yaml\n?? docs/\n?? infrastructure/\n?? receiver/\n?? requirements-phase2.lock\n?? requirements-phase2.txt\n?? scripts/\n?? sentinel_core/\n?? sentinel_remote/\n?? storage/\n?? tests/",
+    "stderr": ""
+  },
+  "git_diff": {
+    "command": [
+      "git",
+      "diff"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "git_cached_diff": {
+    "command": [
+      "git",
+      "diff",
+      "--cached"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "original_phase1_evidence_preserved": true,
+  "workspace_review": {
+    "public_files_reviewed": 77,
+    "original_suite_and_historical_evidence_unchanged": true,
+    "secret_values_checked": 12,
+    "issues": []
+  }
+}

@@ -1,0 +1,7 @@
+# Fictitious example. Separate files/accounts/endpoints for backup and restore.
+# Required mode: 0600; owned by the agent.
+[client]
+host=source-db
+protocol=tcp
+user=sentinel_backup
+password=replace-with-private-local-lab-value

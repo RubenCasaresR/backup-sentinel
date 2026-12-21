@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "config_profile": "backup-sentinel-neubox-config/1",
+  "agent_version": "0.1.0",
+  "runtime_profile": "pilot",
+  "publication": {
+    "backend": "cpanel_private_directory_v1"
+  },
+  "site_id": "sede_demo_lab",
+  "source_id": "cpanel_public_site",
+  "agent_id": "sede_demo_pilot_01",
+  "private_root": "/home/CPANEL_USER/private/backup-sentinel",
+  "web_roots": ["/home/CPANEL_USER/public_html"],
+  "transfer_root": "/home/CPANEL_USER/transfer/backup-sentinel",
+  "source_root": "/home/CPANEL_USER/public_html",
+  "allowed_directories": ["."],
+  "exclusions": [".git", "cache", "wp-content/cache"],
+  "limits": {
+    "max_files": 20000,
+    "max_file_bytes": 67108864,
+    "max_total_bytes": 536870912,
+    "max_zip_members": 20000,
+    "max_uncompressed_bytes": 1073741824,
+    "max_manifest_bytes": 1048576,
+    "max_depth": 64,
+    "max_duration_seconds": 600,
+    "max_memory_bytes": 268435456,
+    "chunk_size_bytes": 1048576
+  },
+  "policy": {
+    "symlink_policy": "reject",
+    "on_unreadable": "fail",
+    "on_changed": "fail"
+  },
+  "database": {
+    "enabled": true,
+    "name": "CPANELUSER_bs_lab",
+    "options_file": "/home/CPANEL_USER/private/backup-sentinel/database.cnf",
+    "dump_binary": "/usr/bin/mariadb-dump",
+    "options_profile": "mariadb-dump-basic-v1",
+    "max_dump_bytes": 67108864,
+    "expected_objects": {
+      "tables": [],
+      "views": [],
+      "triggers": [],
+      "routines": [],
+      "events": [],
+      "sequences": []
+    },
+    "inventory_file": "/home/CPANEL_USER/private/backup-sentinel/database-inventory.json",
+    "require_innodb": true
+  },
+  "audit": {
+    "log_file": "/home/CPANEL_USER/private/backup-sentinel/logs/audit.log",
+    "max_bytes": 1048576
+  },
+  "crypto": {
+    "encryption_key_id": "recovery-pilot-01",
+    "encryption_public_key_file": "/home/CPANEL_USER/private/backup-sentinel/keys/recovery.x25519.pub",
+    "signing_key_id": "agent-pilot-01",
+    "signing_private_key_file": "/home/CPANEL_USER/private/backup-sentinel/keys/agent-signing.seed",
+    "signing_public_key_file": "/home/CPANEL_USER/private/backup-sentinel/keys/agent-signing.pub"
+  }
+}

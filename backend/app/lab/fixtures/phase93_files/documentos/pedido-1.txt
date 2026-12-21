@@ -1,0 +1,7 @@
+Pedido: 1
+Cliente: María López
+Estado: PAGADO
+Total: 66.00
+Productos:
+- TEC-001 x2 = 51.00
+- RAT-001 x1 = 15.00

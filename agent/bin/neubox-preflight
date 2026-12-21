@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Passive diagnostic: no credentials, source reads, network, SQL, temporary files or writes.
+set -uo pipefail
+export LC_ALL=C
+PROFILE=${1:-inventory}
+case "$PROFILE" in inventory|shared-hosting-v1|transfer-only-v1) ;; *) printf '%s\n' 'unsupported profile' >&2; exit 11;; esac
+MISSING=0
+required_tool() {
+    case "$1" in mktemp|timeout) return 1;; esac
+    if [[ "$PROFILE" == transfer-only-v1 ]]; then
+        case "$1" in bash|python3|age|openssl|curl) return 0;; *) return 1;; esac
+    fi
+    return 0
+}
+version_at_least() {
+    [[ "$1" =~ ([0-9]+)\.([0-9]+) ]] || return 1
+    [[ ${BASH_REMATCH[1]} -gt "$2" || ( ${BASH_REMATCH[1]} -eq "$2" && ${BASH_REMATCH[2]} -ge "$3" ) ]]
+}
+json_string() {
+    local text=$1
+    text=${text//\\/\\\\}; text=${text//\"/\\\"}
+    text=${text//$'\n'/\\n}; text=${text//$'\r'/\\r}; text=${text//$'\t'/\\t}
+    printf '"%s"' "$text"
+}
+printf '{"schema":1,"profile":'; json_string "$PROFILE"; printf ',"tools":{'
+SEP=''
+for tool in bash python3 jq flock setsid sha256sum stat mktemp timeout mariadb mariadb-dump age openssl curl tar gzip date realpath mv cmp rm mkdir tr cat; do
+    printf '%s' "$SEP"; json_string "$tool"; printf ':'
+    if command -v "$tool" >/dev/null 2>&1; then
+        case "$tool" in
+            openssl) VERSION=$(openssl version 2>/dev/null);;
+            mariadb|mariadb-dump) VERSION=$("$tool" --no-defaults --version 2>/dev/null || true);;
+            curl) VERSION=$(curl --disable --version 2>/dev/null || true);;
+            *) VERSION=$("$tool" --version 2>/dev/null || true);;
+        esac
+        VERSION=${VERSION%%$'\n'*}
+        printf '{"available":true,"version":'; json_string "$VERSION"; printf '}'
+    else
+        if required_tool "$tool"; then MISSING=1; fi
+        printf '{"available":false}'
+    fi
+    SEP=,
+done
+ALGORITHMS=$(openssl list -public-key-algorithms 2>/dev/null || true)
+CAPABILITIES=$(curl --disable --version 2>/dev/null || true)
+if [[ "$ALGORITHMS" == *ED25519* && "$CAPABILITIES" == *https* && "$CAPABILITIES" == *SSL* ]]; then CRYPTO=true; else CRYPTO=false; MISSING=1; fi
+if version_at_least "$(python3 --version 2>/dev/null || true)" 3 12 && version_at_least "$(openssl version 2>/dev/null || true)" 3 0 && version_at_least "$CAPABILITIES" 8 4 && version_at_least "$(age --version 2>/dev/null || true)" 1 1; then VERSIONS=true; else VERSIONS=false; MISSING=1; fi
+if python3 -I -S -c 'import ctypes, fcntl, gzip, hashlib, hmac, json, pathlib, resource, tarfile' >/dev/null 2>&1; then MODULES=true; else MODULES=false; MISSING=1; fi
+printf '},"ed25519_and_https":%s,"curl_features":' "$CRYPTO"
+json_string "$CAPABILITIES"
+printf ',"openssl_public_key_algorithms":'; json_string "$ALGORITHMS"
+CIPHERS=$(openssl list -cipher-algorithms 2>/dev/null || true)
+printf ',"openssl_ciphers":'; json_string "$CIPHERS"
+printf ',"minimum_versions":%s,"posix_stdlib":%s,"data_accessed":false,"network_used":false}\n' "$VERSIONS" "$MODULES"
+if [[ "$PROFILE" != inventory && ( $MISSING != 0 || ${BASH_VERSINFO[0]} -lt 5 ) ]]; then exit 11; fi
